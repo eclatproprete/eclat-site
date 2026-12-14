@@ -123,6 +123,12 @@ if (form) {
   form.addEventListener("submit", e => {
     if (!valid(panes[step])) { e.preventDefault(); return; }
     const b = $("button[type=submit]", form); b.disabled = true; b.textContent = "Envoi…";
+    if (form.dataset.fallback) return; // envoi classique si l'envoi direct a échoué
+    e.preventDefault();
+    fetch("https://formsubmit.co/ajax/" + CONFIG.formEmail, { method: "POST", body: new FormData(form), headers: { Accept: "application/json" } })
+      .then(r => r.json())
+      .then(j => { if (j && (j.success === true || j.success === "true")) location.href = "merci.html"; else throw 0; })
+      .catch(() => { form.dataset.fallback = "1"; form.submit(); });
   });
   const d = $('input[type="date"]', form);
   if (d) d.min = new Date().toISOString().slice(0, 10);
