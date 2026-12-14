@@ -180,8 +180,10 @@ textarea.in{min-height:120px;resize:vertical}
   .grid.c3{grid-template-columns:repeat(3,1fr)}
   .grid.c2{grid-template-columns:repeat(2,1fr)}
   .steps{grid-template-columns:repeat(3,1fr)}
-  .ba{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .ba{grid-template-columns:repeat(5,minmax(0,1fr))}
   .reviews{grid-template-columns:repeat(3,1fr)}
   footer .cols{grid-template-columns:2fr 1fr 1fr}
   section{padding:90px 0}
 }
+
+@media(max-width:759px){.ba figure:last-child:nth-child(odd){grid-column:1/-1;aspect-ratio:16/10}}
