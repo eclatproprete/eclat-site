@@ -126,6 +126,7 @@ if (form) {
     if (form.dataset.fallback) return; // envoi classique si l'envoi direct a échoué
     e.preventDefault();
     const fd = new FormData(form);
+    $$('input[type="file"]', form).forEach(f => { if (!f.files.length) fd.delete(f.name); });
     const ok = j => j && (j.success === true || j.success === "true");
     const send = url => fetch(url, { method: "POST", body: fd, headers: { Accept: "application/json" } })
       .then(r => r.json()).then(j => { if (!ok(j)) throw 0; });
