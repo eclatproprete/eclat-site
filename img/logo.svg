@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7BC043"/>
+      <stop offset="1" stop-color="#3FA34D"/>
+    </linearGradient>
+    <linearGradient id="n" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#13315C"/>
+      <stop offset="1" stop-color="#0B2545"/>
+    </linearGradient>
+  </defs>
+  <circle cx="256" cy="256" r="248" fill="#fff"/>
+  <circle cx="256" cy="256" r="232" fill="none" stroke="url(#n)" stroke-width="14"/>
+  <path d="M256 24 A232 232 0 0 1 488 256" fill="none" stroke="url(#g)" stroke-width="14" stroke-linecap="round" transform="rotate(20 256 256)"/>
+  <circle cx="256" cy="256" r="212" fill="none" stroke="#0B2545" stroke-opacity=".12" stroke-width="2"/>
+
+  <!-- maison -->
+  <g fill="none" stroke="url(#n)" stroke-width="14" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M168 196 L256 120 L344 196"/>
+    <path d="M190 178 V214 M322 178 V214"/>
+  </g>
+  <rect x="238" y="158" width="36" height="32" rx="4" fill="url(#n)"/>
+  <path d="M256 158 V190 M238 174 H274" stroke="#fff" stroke-width="4"/>
+  <!-- feuille -->
+  <path d="M352 214 C352 166 384 140 420 136 C420 180 396 210 352 214 Z" fill="url(#g)"/>
+  <path d="M356 210 C374 190 392 168 412 146" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <!-- vague -->
+  <path d="M120 222 C180 200 230 236 290 220 C340 206 370 214 392 222" fill="none" stroke="url(#g)" stroke-width="8" stroke-linecap="round"/>
+  <!-- étincelles -->
+  <g fill="#3FA34D">
+    <path d="M206 98 l6 16 16 6 -16 6 -6 16 -6 -16 -16 -6 16 -6z"/>
+    <path d="M306 84 l4 11 11 4 -11 4 -4 11 -4 -11 -11 -4 11 -4z" fill="#0B2545"/>
+    <path d="M150 146 l3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3z"/>
+  </g>
+
+  <!-- texte -->
+  <text x="256" y="306" text-anchor="middle" font-family="Montserrat,'Archivo Black','Fira Sans',sans-serif" font-weight="900" font-size="78" letter-spacing="2" fill="url(#n)">ÉCLAT</text>
+  <text x="256" y="356" text-anchor="middle" font-family="Montserrat,'Archivo Black','Fira Sans',sans-serif" font-weight="800" font-size="46" letter-spacing="3" fill="#3FA34D">PROPRETÉ</text>
+  <g stroke="#0B2545" stroke-width="3"><path d="M104 384 H146 M366 384 H408"/></g>
+  <text x="256" y="393" text-anchor="middle" font-family="Montserrat,'Fira Sans',sans-serif" font-weight="700" font-size="26" letter-spacing="6" fill="#0B2545">GATINEAU</text>
+  <rect x="128" y="408" width="256" height="34" rx="17" fill="url(#n)"/>
+  <text x="256" y="431" text-anchor="middle" font-family="Montserrat,'Fira Sans',sans-serif" font-weight="700" font-size="16" letter-spacing="2" fill="#fff">PROPRE · SAIN · FIABLE</text>
+</svg>

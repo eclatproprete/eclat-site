@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Réserver | Éclat Propreté Gatineau</title>
+<meta name="description" content="Réservez votre nettoyage en 2 minutes. Estimation gratuite à Gatineau et Ottawa.">
+<meta name="theme-color" content="#0B2545">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icons/icon-192.png">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body data-nodock="1">
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="/"><img src="/img/logo.png" alt="" onerror="this.src='/icons/icon-192.png'"><span>Éclat Propreté<small>GATINEAU · OTTAWA</small></span></a>
+    <a class="btn btn-ghost btn-sm" data-tel href="#">Appeler</a>
+  </div>
+</header>
+
+<main class="book">
+  <div class="progress"><i></i><i></i><i></i><i></i></div>
+
+  <form id="bookForm" method="POST" enctype="multipart/form-data" novalidate>
+    <input type="hidden" name="_subject" value="Nouvelle réservation - Éclat Propreté Gatineau">
+    <input type="hidden" name="_template" value="table">
+    <input type="hidden" name="_captcha" value="false">
+    <input type="hidden" name="_next" value="https://eclatpropretegatineau.ca/merci.html">
+    <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+
+    <!-- 1. Service -->
+    <div class="pane">
+      <span class="eyebrow">Étape 1 sur 4</span>
+      <h2>Quel service vous intéresse ?</h2>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="Service" value="Après construction / rénovation" data-k="renovation" required><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V10l7-6 7 6v11"/></svg></span><span><b>Après construction / rénovation</b><small>Poussière de chantier, vitres, planchers</small></span></label>
+        <label class="opt"><input type="radio" name="Service" value="Entretien ménager" data-k="menage"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l1.9 4.6L19 8l-3.8 3.4L16.2 17 12 14.4 7.8 17l1-5.6L5 8l5.1-.4z"/></svg></span><span><b>Entretien ménager</b><small>Ménage régulier ou ponctuel</small></span></label>
+        <label class="opt"><input type="radio" name="Service" value="Grand ménage" data-k="approfondi"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v6M12 16v6M2 12h6M16 12h6"/></svg></span><span><b>Grand ménage</b><small>Nettoyage approfondi, chaque détail</small></span></label>
+        <label class="opt"><input type="radio" name="Service" value="Divans et chaises" data-k="divans"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12V9a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v3M2 13a2 2 0 0 1 4 0v2h12v-2a2 2 0 0 1 4 0v5H2z"/></svg></span><span><b>Divans et chaises</b><small>Tissus, taches et odeurs</small></span></label>
+        <label class="opt"><input type="radio" name="Service" value="Matelas" data-k="matelas"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="8" width="20" height="10" rx="2"/><path d="M2 13h20M6 18v2M18 18v2"/></svg></span><span><b>Matelas</b><small>Acariens, taches et odeurs</small></span></label>
+        <label class="opt"><input type="radio" name="Service" value="Tapis et moquettes" data-k="tapis"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h8M8 15h8"/></svg></span><span><b>Tapis et moquettes</b><small>Incluant les escaliers</small></span></label>
+        <label class="opt"><input type="radio" name="Service" value="Avant / après déménagement" data-k="demenagement"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7h11v10H3zM14 10h4l3 3v4h-7"/></svg></span><span><b>Avant / après déménagement</b><small>Logement vide, prêt à remettre</small></span></label>
+        <label class="opt"><input type="radio" name="Service" value="Bureau / commerce" data-k="bureau"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></span><span><b>Bureau / commerce</b><small>Selon votre horaire</small></span></label>
+      </div>
+      <p class="err">Choisissez un service pour continuer.</p>
+    </div>
+
+    <!-- 2. Détails -->
+    <div class="pane">
+      <span class="eyebrow">Étape 2 sur 4</span>
+      <h2>Parlez-nous de votre besoin</h2>
+      <label class="f" for="d">Que faut-il nettoyer ?</label>
+      <textarea class="in" id="d" name="Description" required placeholder="Ex. : maison de 2 étages, 3 chambres, poussière après rénovation de la cuisine"></textarea>
+      <label class="f" for="v">Ville</label>
+      <input class="in" id="v" name="Ville" required placeholder="Gatineau, Ottawa, Aylmer…">
+      <label class="f" for="p">Photos (facultatif)</label>
+      <input class="in" id="p" type="file" name="attachment" accept="image/*">
+      <p class="err">Décrivez votre besoin et indiquez la ville.</p>
+      <div class="nav-btns"><button type="button" class="btn btn-ghost" data-back>Retour</button><button type="button" class="btn btn-primary" data-next>Continuer</button></div>
+    </div>
+
+    <!-- 3. Date -->
+    <div class="pane">
+      <span class="eyebrow">Étape 3 sur 4</span>
+      <h2>Quand souhaitez-vous le service ?</h2>
+      <label class="f" for="dt">Date souhaitée</label>
+      <input class="in" id="dt" type="date" name="Date souhaitée" required>
+      <label class="f">Moment de la journée</label>
+      <div class="when">
+        <label><input type="radio" name="Moment" value="Matin" required>Matin</label>
+        <label><input type="radio" name="Moment" value="Après-midi">Après-midi</label>
+        <label><input type="radio" name="Moment" value="Flexible">Flexible</label>
+      </div>
+      <p class="note">Nous confirmerons la date avec vous.</p>
+      <p class="err">Choisissez une date et un moment.</p>
+      <div class="nav-btns"><button type="button" class="btn btn-ghost" data-back>Retour</button><button type="button" class="btn btn-primary" data-next>Continuer</button></div>
+    </div>
+
+    <!-- 4. Coordonnées -->
+    <div class="pane">
+      <span class="eyebrow">Dernière étape</span>
+      <h2>Vos coordonnées</h2>
+      <div id="recap" class="recap"></div>
+      <label class="f" for="n">Nom</label>
+      <input class="in" id="n" name="Nom" required autocomplete="name">
+      <label class="f" for="t">Téléphone</label>
+      <input class="in" id="t" type="tel" name="Téléphone" required autocomplete="tel" placeholder="819-000-0000">
+      <label class="f" for="e">Courriel (facultatif)</label>
+      <input class="in" id="e" type="email" name="email" autocomplete="email">
+      <p class="err">Indiquez votre nom et votre téléphone.</p>
+      <div class="nav-btns"><button type="button" class="btn btn-ghost" data-back>Retour</button><button type="submit" class="btn btn-primary">Envoyer ma demande</button></div>
+      <p class="note">Estimation gratuite et sans engagement. Prix confirmé avant le début du travail.</p>
+    </div>
+  </form>
+</main>
+
+<script src="/app.js"></script>
+</body>
+</html>
