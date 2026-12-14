@@ -80,10 +80,10 @@ h2{font-size:clamp(26px,5vw,38px);line-height:1.15;letter-spacing:-.6px;margin:8
 .step p{color:var(--muted);font-size:15px}
 
 /* before / after */
-.ba{display:grid;gap:16px;margin-top:28px}
-.ba figure{position:relative;border-radius:var(--radius);overflow:hidden;background:#DDE6EE;aspect-ratio:4/5}
+.ba{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:28px}
+.ba figure{position:relative;border-radius:var(--radius);overflow:hidden;background:#DDE6EE;aspect-ratio:9/16}
 .ba figure video,.ba figure img{width:100%;height:100%;object-fit:cover}
-.ba figcaption{position:absolute;left:12px;bottom:12px;background:rgba(11,37,69,.82);color:#fff;font-size:13px;font-weight:600;padding:6px 12px;border-radius:999px}
+.ba figcaption{position:absolute;left:8px;bottom:8px;font-size:12px!important;background:rgba(11,37,69,.82);color:#fff;font-size:13px;font-weight:600;padding:6px 12px;border-radius:999px}
 .ph{width:100%;height:100%;display:grid;place-items:center;color:#7A8CA0;font-size:14px;text-align:center;padding:20px}
 
 /* reviews */
@@ -180,7 +180,7 @@ textarea.in{min-height:120px;resize:vertical}
   .grid.c3{grid-template-columns:repeat(3,1fr)}
   .grid.c2{grid-template-columns:repeat(2,1fr)}
   .steps{grid-template-columns:repeat(3,1fr)}
-  .ba{grid-template-columns:repeat(3,1fr)}
+  .ba{grid-template-columns:repeat(4,minmax(0,1fr))}
   .reviews{grid-template-columns:repeat(3,1fr)}
   footer .cols{grid-template-columns:2fr 1fr 1fr}
   section{padding:90px 0}

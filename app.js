@@ -33,22 +33,32 @@ if (!document.body.dataset.nodock) {
     `<nav class="dock"><a href="tel:${CONFIG.phone}">${ICON.phone}Appeler</a><a class="main" href="/reserver.html">${ICON.cal}Réserver</a>${third}</nav>`);
 }
 
-/* Photos / vidéos avant-après : mettre img/ba1.jpg (ou .mp4), ba2, ba3 */
-$$("[data-media]").forEach(fig => {
-  if (!fig.querySelector(".ph")) return;
+/* Vidéos avant-après : chargées seulement quand on arrive dessus */
+const loadMedia = fig => {
   const name = fig.dataset.media, ph = $(".ph", fig);
-  const v = document.createElement("video");
-  Object.assign(v, { muted: true, loop: true, playsInline: true, autoplay: true, preload: "metadata" });
-  v.src = `/img/${name}.mp4`;
+  if (!ph) return;
   const reveal = () => { const s = fig.closest("[data-ba]"); if (s) s.hidden = false; };
-  v.onloadeddata = () => { ph && ph.replaceWith(v); reveal(); v.play().catch(() => {}); };
+  const v = document.createElement("video");
+  Object.assign(v, { muted: true, loop: true, playsInline: true, autoplay: true, preload: "auto" });
+  v.setAttribute("muted", ""); v.setAttribute("playsinline", "");
+  v.onloadeddata = () => { ph.replaceWith(v); v.play().catch(() => {}); };
   v.onerror = () => {
-    const i = new Image(); i.loading = "lazy"; i.alt = "";
-    i.onload = () => { ph && ph.replaceWith(i); reveal(); };
+    const i = new Image(); i.alt = "";
+    i.onload = () => ph.replaceWith(i);
     i.onerror = () => fig.remove();
     i.src = `/img/${name}.jpg`;
   };
-});
+  v.src = `/img/${name}.mp4`;
+  reveal();
+};
+const figs = $$("[data-media]");
+figs.forEach(f => { const s = f.closest("[data-ba]"); if (s) s.hidden = false; });
+if ("IntersectionObserver" in window) {
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { io.unobserve(e.target); loadMedia(e.target); }
+  }), { rootMargin: "300px" });
+  figs.forEach(f => io.observe(f));
+} else figs.forEach(loadMedia);
 
 /* Application installable */
 if ("serviceWorker" in navigator) {
