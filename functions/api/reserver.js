@@ -46,3 +46,7 @@ export async function onRequestPost({ request }) {
     });
   }
 }
+
+export async function onRequestGet() {
+  return new Response(JSON.stringify({ ok: true, service: "reserver", v: 7 }), { headers: { "Content-Type": "application/json", "Cache-Control": "no-store" } });
+}

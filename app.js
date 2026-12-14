@@ -123,18 +123,22 @@ if (form) {
   form.addEventListener("submit", e => {
     if (!valid(panes[step])) { e.preventDefault(); return; }
     const b = $("button[type=submit]", form); b.disabled = true; b.textContent = "Envoi…";
-    if (form.dataset.fallback) return; // envoi classique si l'envoi direct a échoué
     e.preventDefault();
     const fd = new FormData(form);
     $$('input[type="file"]', form).forEach(f => { if (!f.files.length) fd.delete(f.name); });
     const ok = j => j && (j.success === true || j.success === "true");
     const send = url => fetch(url, { method: "POST", body: fd, headers: { Accept: "application/json" } })
       .then(r => r.json()).then(j => { if (!ok(j)) throw 0; });
-    // 1) via notre domaine (fiable)  2) directement FormSubmit  3) envoi classique
+    // 1) via notre domaine (fiable)  2) directement FormSubmit ; on ne quitte jamais le site
     send("/api/reserver")
       .catch(() => send("https://formsubmit.co/ajax/" + CONFIG.formEmail))
       .then(() => { location.href = "merci.html"; })
-      .catch(() => { form.dataset.fallback = "1"; form.submit(); });
+      .catch(() => {
+        b.disabled = false; b.textContent = "Réessayer l'envoi";
+        let m = $("#sendErr");
+        if (!m) { m = document.createElement("p"); m.id = "sendErr"; m.className = "err on"; b.closest(".nav-btns").before(m); }
+        m.innerHTML = "La demande n'a pas pu être envoyée (connexion). Réessayez, ou appelez-nous au <a href=\"tel:" + CONFIG.phone + "\">" + CONFIG.phoneText + "</a>.";
+      });
   });
   const d = $('input[type="date"]', form);
   if (d) d.min = new Date().toISOString().slice(0, 10);
