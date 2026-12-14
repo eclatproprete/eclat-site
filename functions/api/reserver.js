@@ -47,6 +47,15 @@ export async function onRequestPost({ request }) {
   }
 }
 
-export async function onRequestGet() {
-  return new Response(JSON.stringify({ ok: true, service: "reserver", v: 7 }), { headers: { "Content-Type": "application/json", "Cache-Control": "no-store" } });
+export async function onRequestGet({ request }) {
+  const u = new URL(request.url);
+  if (u.searchParams.get("test") === "eclat7") {
+    const r = await fetch("https://formsubmit.co/ajax/" + EMAIL, {
+      method: "POST",
+      body: JSON.stringify({ Service: "TEST technique (ignorer)", Nom: "Test du site", "Téléphone": "000" }),
+      headers: { "Content-Type": "application/json", Accept: "application/json", Origin: "https://eclatpropretegatineau.ca", Referer: "https://eclatpropretegatineau.ca/reserver.html" },
+    });
+    return new Response(JSON.stringify({ status: r.status, body: (await r.text()).slice(0, 500) }), { headers: { "Content-Type": "application/json", "Cache-Control": "no-store" } });
+  }
+  return new Response(JSON.stringify({ ok: true, service: "reserver", v: 8 }), { headers: { "Content-Type": "application/json", "Cache-Control": "no-store" } });
 }
