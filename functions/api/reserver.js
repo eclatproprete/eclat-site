@@ -53,5 +53,5 @@ export async function onRequestPost({ request, env }) {
 }
 
 export async function onRequestGet({ env }) {
-  return J({ ok: true, service: "reserver", v: 9, resend: !!(env && env.RESEND_KEY) });
+  return J({ ok: true, service: "reserver", v: 10, resend: !!(env && env.RESEND_KEY) });
 }
