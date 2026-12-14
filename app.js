@@ -125,9 +125,14 @@ if (form) {
     const b = $("button[type=submit]", form); b.disabled = true; b.textContent = "Envoi…";
     if (form.dataset.fallback) return; // envoi classique si l'envoi direct a échoué
     e.preventDefault();
-    fetch("https://formsubmit.co/ajax/" + CONFIG.formEmail, { method: "POST", body: new FormData(form), headers: { Accept: "application/json" } })
-      .then(r => r.json())
-      .then(j => { if (j && (j.success === true || j.success === "true")) location.href = "merci.html"; else throw 0; })
+    const fd = new FormData(form);
+    const ok = j => j && (j.success === true || j.success === "true");
+    const send = url => fetch(url, { method: "POST", body: fd, headers: { Accept: "application/json" } })
+      .then(r => r.json()).then(j => { if (!ok(j)) throw 0; });
+    // 1) via notre domaine (fiable)  2) directement FormSubmit  3) envoi classique
+    send("/api/reserver")
+      .catch(() => send("https://formsubmit.co/ajax/" + CONFIG.formEmail))
+      .then(() => { location.href = "merci.html"; })
       .catch(() => { form.dataset.fallback = "1"; form.submit(); });
   });
   const d = $('input[type="date"]', form);
