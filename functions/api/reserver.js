@@ -35,7 +35,23 @@ async function viaFormSubmit(fields, files) {
   return { ok, status: r.status, txt: txt.slice(0, 300) };
 }
 
-export async function onRequestPost({ request, env }) {
+// Alerte sur le téléphone (application ntfy). Le canal est secret : variable NTFY_TOPIC dans Cloudflare,
+// jamais dans ce dépôt public. Pas de nom, téléphone ni adresse dans l'alerte : les détails sont dans le courriel.
+async function alerte(env, title, message) {
+  if (!env || !env.NTFY_TOPIC) return { ok: false, status: 0 };
+  const headers = { "Content-Type": "application/json" };
+  if (env.NTFY_TOKEN) headers.Authorization = "Bearer " + env.NTFY_TOKEN;
+  const body = JSON.stringify({ topic: env.NTFY_TOPIC.trim(), title, message, priority: 5, tags: ["rotating_light"], click: "https://mail.google.com/mail/" });
+  let status = 0;
+  for (const wait of [0, 2000, 6000]) {
+    if (wait) await new Promise(r => setTimeout(r, wait));
+    try { const r = await fetch("https://ntfy.sh/", { method: "POST", headers, body, signal: AbortSignal.timeout(5000) }); status = r.status; if (r.ok) return { ok: true, status }; } catch (e) {}
+  }
+  console.log("alerte non envoyée", status);
+  return { ok: false, status };
+}
+
+export async function onRequestPost({ request, env, waitUntil }) {
   try {
     const data = await request.formData();
     const fields = {}, files = [];
@@ -45,6 +61,8 @@ export async function onRequestPost({ request, env }) {
     }
     if (fields["_honey"]) return J({ success: true });
     if (!fields["Nom"] && !fields["Téléphone"]) return J({ success: false, detail: "vide" }, 400);
+    // En arrière-plan : ne ralentit ni ne bloque jamais la demande du client.
+    waitUntil(alerte(env, "Nouvelle réservation !", [fields["Service"], fields["Ville"], fields["Date souhaitée"], fields["Moment"]].filter(Boolean).join(" · ").slice(0, 300) || "Voir le courriel"));
     let res = null;
     if (env && env.RESEND_KEY) res = await viaResend(env.RESEND_KEY, fields, files);
     if (!res || !res.ok) res = await viaFormSubmit(fields, files);
@@ -52,6 +70,11 @@ export async function onRequestPost({ request, env }) {
   } catch (e) { return J({ success: false, detail: String(e) }, 500); }
 }
 
-export async function onRequestGet({ env }) {
-  return J({ ok: true, service: "reserver", v: 10, resend: !!(env && env.RESEND_KEY) });
+export async function onRequestGet({ request, env }) {
+  const t = new URL(request.url).searchParams.get("alerte");
+  if (t && env && env.NTFY_TOPIC && t === env.NTFY_TOPIC.trim()) {
+    const a = await alerte(env, "Test : l'alerte fonctionne", "Les nouvelles réservations du site sonneront comme ceci.");
+    return J({ alerte: a.ok, status: a.status });
+  }
+  return J({ ok: true, service: "reserver", v: 11, resend: !!(env && env.RESEND_KEY), alerte: !!(env && env.NTFY_TOPIC) });
 }
