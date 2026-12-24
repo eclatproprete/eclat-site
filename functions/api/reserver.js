@@ -43,9 +43,9 @@ async function alerte(env, title, message) {
   if (env.NTFY_TOKEN) headers.Authorization = "Bearer " + env.NTFY_TOKEN;
   const body = JSON.stringify({ topic: env.NTFY_TOPIC.trim(), title, message, priority: 5, tags: ["rotating_light"], click: "https://mail.google.com/mail/" });
   let status = 0;
-  for (const wait of [0, 2000, 6000]) {
+  for (const wait of [0, 1500, 3000, 5000, 7000]) {
     if (wait) await new Promise(r => setTimeout(r, wait));
-    try { const r = await fetch("https://ntfy.sh/", { method: "POST", headers, body, signal: AbortSignal.timeout(5000) }); status = r.status; if (r.ok) return { ok: true, status }; } catch (e) {}
+    try { const r = await fetch("https://ntfy.sh/", { method: "POST", headers, body, signal: AbortSignal.timeout(2500) }); status = r.status; if (r.ok) return { ok: true, status }; } catch (e) {}
   }
   console.log("alerte non envoyée", status);
   return { ok: false, status };
@@ -76,5 +76,5 @@ export async function onRequestGet({ request, env }) {
     const a = await alerte(env, "Test : l'alerte fonctionne", "Les nouvelles réservations du site sonneront comme ceci.");
     return J({ alerte: a.ok, status: a.status });
   }
-  return J({ ok: true, service: "reserver", v: 11, resend: !!(env && env.RESEND_KEY), alerte: !!(env && env.NTFY_TOPIC) });
+  return J({ ok: true, service: "reserver", v: 12, resend: !!(env && env.RESEND_KEY), alerte: !!(env && env.NTFY_TOPIC) });
 }
